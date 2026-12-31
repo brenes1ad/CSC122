@@ -154,7 +154,7 @@ const updateGame = async () => {
 const removeDev = async (gameId) => {
   try {
     const res = await fetch(`${API_BASE_URL}/games/${game.value.gameId}/devs/${devId}`, { method: 'DELETE' });
-    if (!res.ok) alert('Failed to Dev game.');
+    if (!res.ok) alert('Failed to remove dev.');
     else await fetchGameDetails();
   } catch (e) {
     alert('Error removing Developer: ' + e.message);

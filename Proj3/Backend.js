@@ -11,7 +11,7 @@ app.use(express.json());
 let devs = [
     { devId: "1", name: "Nintendo", headquarters: "Kyoto, Japan", website: "https://nintendo.com" },
     { devId: "2", name: "Valve", headquarters: "Bellevue, Washington", website: "https://valvesoftware.com" },
-    { devId: 3, name: "Epic Games", headquarters: "Cary, North Carolina", website: "https://EpicGames.com" },
+    { devId: "3", name: "Epic Games", headquarters: "Cary, North Carolina", website: "https://EpicGames.com" },
 ];
 
 let games = [
@@ -186,8 +186,8 @@ app.get('/games/:gameId', (req, res) => {
         return res.status(404).json({ error: "Game not found" });
     }
 
-    const dev = devs.find(d => d.devId === game.devId);
-    res.json({ ...game, dev: dev || null });
+    const gameDevs = devs.filter(d => d.devId === game.devId);
+    res.json({ ...game, devs: gameDevs });
 });
 
 // ==========================================

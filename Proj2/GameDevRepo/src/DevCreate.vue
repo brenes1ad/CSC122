@@ -55,7 +55,7 @@ const createDev = async () => {
     });
     if (!response.ok) {
       const errorBody = await response.text();
-      throw new Error(errorBody || 'Failed to create devloper.');
+      throw new Error(errorBody || 'Failed to create developer.');
     }
     router.push({
       path: '/devs/list',
